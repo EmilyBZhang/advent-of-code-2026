@@ -16,7 +16,7 @@ for x, Y in list(points_xy.items()):
             if y1 >= y2:
                 continue
             d = y2 - y1
-            p1 += {y1, y2} < points_xy[x + d]
+            p1 += {y1, y2} <= points_xy[x + d]
 print(p1)
 
 p2 = 0
