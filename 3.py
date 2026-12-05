@@ -3,8 +3,8 @@ from collections import defaultdict
 
 points_xy = defaultdict(set)
 points = set()
-for x, line in enumerate(sys.stdin.readlines()):
-    for y, c in enumerate(line.strip()):
+for y, line in enumerate(sys.stdin.readlines()):
+    for x, c in enumerate(line.strip()):
         if c == "#":
             points_xy[x].add(y)
             points.add((x, y))
@@ -26,5 +26,5 @@ for x1, y1 in points:
             continue
         dx = x2 - x1
         dy = y2 - y1
-        p2 += {(x2 + dy, y2 - dx), (x1 + dy, y1 - dx)} < points
+        p2 += {(x2 - dy, y2 + dx), (x1 - dy, y1 + dx)} < points
 print(p2)
