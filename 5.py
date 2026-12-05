@@ -31,7 +31,6 @@ rem = len(q)
 level = 0
 while q:
     curr = q.popleft()
-    seen.add(curr)
     for action in actions.values():
         neighbor = action(curr)
         if neighbor not in seen and neighbor < 10000:
