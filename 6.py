@@ -56,9 +56,9 @@ for corner in corners:
                 q.append(neighbor)
 
 
-MAX_DIST = max(DISTANCES[corners[0]].values())
-C0, CX, CY = [corner for corner in corners if DISTANCES[corners[0]][corner] != MAX_DIST]
-SIDE = MAX_DIST // 2
+C0 = corners[0]
+SIDE = max(DISTANCES[C0].values()) // 2
+CX, CY = [corner for corner in corners if DISTANCES[corners[0]][corner] == SIDE]
 OFFSET = Vec2(0, 0)
 MUL = Vec2(1, 1)
 
