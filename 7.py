@@ -1,40 +1,25 @@
 import re
 import sys
-from abc import ABC
 from collections import defaultdict, deque
 from dataclasses import dataclass
 
 import sympy as sp
 
 text = sys.stdin.read()
-nodes = {node: sp.symbols(f"{node}:2") for node in set(re.findall(r"[A-Z]+", text))}
+nodes: dict[str, tuple[sp.Symbol, sp.Symbol]] = {
+    node: sp.symbols(f"{node}:2") for node in set(re.findall(r"[A-Z]+", text))
+}
 
 known: dict[str, tuple[int, int]] = {}
 eqs: list[sp.Eq] = []
 
 
-class Dep(ABC):
-    node: str
-
-    def deps(self) -> list[str]:
-        pass
-
-    def resolve(self) -> tuple[int, int] | None:
-        pass
-
-
-dep_tree: defaultdict[str, list[Dep]] = defaultdict(list)
-
-
 @dataclass
-class FromDep(Dep):
+class FromDep:
     node: str
     dx: int
     dy: int
     from_: str
-
-    def deps(self):
-        return [self.from_]
 
     def resolve(self):
         if self.from_ in known:
@@ -45,16 +30,10 @@ class FromDep(Dep):
 
 
 @dataclass
-class BetweenDep(Dep):
+class BetweenDep:
     node: str
     a: str
     b: str
-
-    def __eq__(self, other):
-        return {self.a, self.b} == {other.a, other.b}
-
-    def deps(self):
-        return [self.a, self.b]
 
     def resolve(self):
         if self.a in known and self.b in known:
@@ -63,6 +42,10 @@ class BetweenDep(Dep):
             known[self.node] = ((x1 + x2) // 2, (y1 + y2) // 2)
             return known[self.node]
         return None
+
+
+type Dep = FromDep | BetweenDep
+dep_tree: defaultdict[str, list[Dep]] = defaultdict(list)
 
 
 deps_q: deque[Dep] = deque()
@@ -109,7 +92,9 @@ p1 = f"{x},{y}"
 print(p1)
 
 
-res = sp.solve(eqs, [node for nxy in nodes.values() for node in nxy])
+res: dict[sp.Symbol, int] = sp.solve(
+    eqs, [node for nxy in nodes.values() for node in nxy]
+)
 nx, ny = nodes["X"]
 p2 = f"{res[nx]},{res[ny]}"
 print(p2)
